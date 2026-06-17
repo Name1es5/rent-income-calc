@@ -229,7 +229,7 @@
       <label>Monthly Rent</label>
       <div class="input-wrap">
         <span class="input-prefix">$</span>
-        <input type="number" id="rent" placeholder="2,500" min="0" step="1" />
+        <input type="number" id="rent" placeholder="type a number..." min="0" step="1" />
       </div>
     </div>
 
@@ -246,18 +246,18 @@
     <hr class="divider" />
 
     <div class="field">
-      <label>Person 1 — Gross Annual Income</label>
+      <label>Person 1 — Gross Monthly Income</label>
       <div class="input-wrap">
         <span class="input-prefix">$</span>
-        <input type="number" id="income1" placeholder="60,000" min="0" step="1" />
+        <input type="number" id="income1" placeholder="type a number..." min="0" step="1" />
       </div>
     </div>
 
     <div class="field">
-      <label>Person 2 — Gross Annual Income <span class="optional">optional</span></label>
+      <label>Person 2 — Gross Monthly Income <span class="optional">optional</span></label>
       <div class="input-wrap">
         <span class="input-prefix">$</span>
-        <input type="number" id="income2" placeholder="0" min="0" step="1" />
+        <input type="number" id="income2" placeholder="type a number..." min="0" step="1" />
       </div>
     </div>
 
@@ -267,7 +267,7 @@
         <span class="result-value" id="r-rent">—</span>
       </div>
       <div class="result-row">
-        <span class="result-label">Required annual income (<span id="r-mult-label">3×</span>)</span>
+        <span class="result-label">Required monthly income (<span id="r-mult-label">3×</span>)</span>
         <span class="result-value" id="r-required">—</span>
       </div>
       <hr class="result-divider" />
@@ -321,19 +321,19 @@
 
       box.classList.remove('hidden');
 
-      const required = rent * 12 * multiplier;
+      const required = rent * multiplier;
       const combined = income1 + income2;
       const diff = combined - required;
 
       document.getElementById('r-rent').textContent = fmt(rent) + '/mo';
       document.getElementById('r-mult-label').textContent = multiplier + '×';
-      document.getElementById('r-required').textContent = fmt(required) + '/yr';
-      document.getElementById('r-p1').textContent = fmt(income1) + '/yr';
-      document.getElementById('r-combined').textContent = fmt(combined) + '/yr';
+      document.getElementById('r-required').textContent = fmt(required) + '/mo';
+      document.getElementById('r-p1').textContent = fmt(income1) + '/mo';
+      document.getElementById('r-combined').textContent = fmt(combined) + '/mo';
 
       const p2Row = document.getElementById('r-p2-row');
       if (income2 > 0) {
-        document.getElementById('r-p2').textContent = fmt(income2) + '/yr';
+        document.getElementById('r-p2').textContent = fmt(income2) + '/mo';
         p2Row.style.display = 'flex';
       } else {
         p2Row.style.display = 'none';
